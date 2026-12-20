@@ -1,0 +1,1 @@
+{"version":3,"file":"manual.provider.js","sourceRoot":"","sources":["../../../src/services/meeting/manual.provider.ts"],"names":[],"mappings":";;;AAEA,oEAAoE;AACpE;IACE,YAAY;QACV,OAAO,IAAI,CAAC,CAAC,mBAAmB;IAClC,CAAC;IAED,KAAK,CAAC,aAAa,CAAC,OAAuB;QACzC,0DAA0D;QAC1D,OAAO;YACL,QAAQ,EAAE,QAAQ;YAClB,UAAU,EAAE,EAAE;YACd,aAAa,EAAE,KAAK;SACrB,CAAC;IACJ,CAAC;CACF"}

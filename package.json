@@ -1,0 +1,28 @@
+{
+  "name": "skillswap",
+  "version": "1.0.0",
+  "description": "SkillSwap — Peer-to-Peer Knowledge & Skill Barter Platform",
+  "private": true,
+  "scripts": {
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build:server": "npm run build --prefix server",
+    "build:client": "npm run build --prefix client",
+    "build": "npm run build:server && npm run build:client",
+    "seed": "npm run seed --prefix server",
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "start:server": "npm run start --prefix server",
+    "preview:client": "npm run preview --prefix client"
+  },
+  "keywords": [
+    "skillswap",
+    "barter",
+    "knowledge-exchange",
+    "react",
+    "node",
+    "typescript",
+    "socketio"
+  ],
+  "author": "SkillSwap Team",
+  "license": "MIT"
+}

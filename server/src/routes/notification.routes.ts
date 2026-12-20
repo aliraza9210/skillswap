@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import * as notificationController from '../controllers/notification.controller';
+import { verifyJWT } from '../middlewares/auth.middleware';
+
+const router = Router();
+
+router.use(verifyJWT);
+
+router.get('/', notificationController.getNotifications);
+router.patch('/:id/read', notificationController.markRead);
+router.patch('/read-all', notificationController.markAllRead);
+
+export default router;
