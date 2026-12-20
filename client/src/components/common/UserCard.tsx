@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle, MapPin, Send, MessageSquare, Flame, Sparkles, ArrowRightLeft } from 'lucide-react';
+import { CheckCircle, MapPin, Send, MessageSquare, Flame, ArrowRightLeft } from 'lucide-react';
 import { Card } from '../ui/Card';
 import { Avatar } from '../ui/Avatar';
 import { Button } from '../ui/Button';
@@ -66,7 +66,7 @@ export const UserCard: React.FC<UserCardProps> = ({
   };
 
   return (
-    <Card hover className="flex flex-col justify-between h-full group border border-slate-200/80 dark:border-slate-800 transition-all duration-300 hover:shadow-xl hover:shadow-primary-500/5">
+    <Card hover className="flex flex-col justify-between h-full group border border-slate-200/80 dark:border-slate-800 transition-all duration-300 hover:border-primary-300 hover:">
       <div className="space-y-4">
         {/* Top header */}
         <div className="flex items-start justify-between gap-3">
@@ -106,7 +106,7 @@ export const UserCard: React.FC<UserCardProps> = ({
 
         {/* Bilateral Match Highlight Banner */}
         {isBilateralMatch && (
-          <div className="p-2.5 rounded-xl bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-primary-500/10 border border-emerald-500/30 text-xs space-y-1.5">
+          <div className="p-2.5 rounded-xl bg-primary-700 border border-emerald-500/30 text-xs space-y-1.5">
             <div className="flex items-center gap-1.5 font-bold text-emerald-700 dark:text-emerald-300">
               <Flame className="w-4 h-4 text-emerald-500 fill-emerald-500 animate-pulse" />
               <span>Perfect 2-Way Skill Compatibility!</span>
@@ -117,7 +117,7 @@ export const UserCard: React.FC<UserCardProps> = ({
                 <span>You teach: <strong>{getSkillName(iCanTeachThem[0])}</strong> ➔ They want it!</span>
               </p>
               <p className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
+                <span className="w-1.5 h-1.5 rounded-full bg-primary-500" />
                 <span>They teach: <strong>{getSkillName(theyCanTeachMe[0])}</strong> ➔ You want it!</span>
               </p>
             </div>
@@ -193,7 +193,7 @@ export const UserCard: React.FC<UserCardProps> = ({
       {/* Action Buttons */}
       <div className="flex items-center gap-2 pt-4 mt-4 border-t border-slate-100 dark:border-slate-800/80">
         <Button
-          variant="primary"
+          variant="teal"
           size="sm"
           fullWidth
           leftIcon={<Send className="w-3.5 h-3.5" />}

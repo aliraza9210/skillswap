@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap — Project Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Ambient Background Glows */
+    .glow-1 {
+      position: fixed;
+      top: -150px;
+      left: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, rgba(15, 23, 42, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-2 {
+      position: fixed;
+      bottom: -150px;
+      right: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, rgba(15, 23, 42, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Presentation Container */
+    .deck-container {
+      position: relative;
+      z-index: 1;
+      width: 92%;
+      max-width: 1050px;
+      height: 600px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 30px rgba(99, 102, 241, 0.15);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Slide Content */
+    .slide {
+      display: none;
+      flex: 1;
+      padding: 48px 56px;
+      flex-direction: column;
+      justify-content: center;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Theme */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #a5b4fc;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h1 {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    h2 {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    /* Cards Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px 22px;
+      transition: all 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 6px;
+    }
+
+    .card-text {
+      font-size: 13.5px;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+
+    /* Profile / Author Card in Last Slide */
+    .author-box {
+      margin-top: 20px;
+      padding: 22px 28px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(139, 92, 246, 0.12) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .author-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .skill-pill {
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #c7d2fe;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Bottom Navigation Bar */
+    .deck-footer {
+      padding: 18px 36px;
+      background: rgba(15, 23, 42, 0.9);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .slide-counter {
+      font-size: 14px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #6366f1;
+      border-color: #6366f1;
+      color: #ffffff;
+    }
+
+    .btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      border: none;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 16px rgba(99, 102, 241, 0.5);
+    }
+
+    /* Keyboard Hint */
+    .keyboard-hint {
+      position: fixed;
+      bottom: 20px;
+      font-size: 12px;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .key {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-1"></div>
+  <div class="glow-2"></div>
+
+  <div class="deck-container">
+    <!-- SLIDE 1: Title -->
+    <div class="slide active" data-slide="1">
+      <div class="badge">🚀 Project Presentation</div>
+      <h1>Welcome to <span class="gradient-text">SkillSwap</span></h1>
+      <p class="subtitle">A Modern Peer-to-Peer Knowledge & Skill Barter Platform</p>
+      
+      <div class="grid-3" style="margin-top: 10px;">
+        <div class="card">
+          <div class="card-icon">🤝</div>
+          <div class="card-title">100% Cashless</div>
+          <div class="card-text">Exchange knowledge for knowledge without paying any money.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧠</div>
+          <div class="card-title">Smart Matching</div>
+          <div class="card-text">AI engine connects users with matching skill interests and schedules.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎥</div>
+          <div class="card-title">Live & Recorded</div>
+          <div class="card-text">Learn through 1-on-1 live video calls and recorded video lessons.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: Problem -->
+    <div class="slide" data-slide="2">
+      <div class="badge">⚠️ The Problem</div>
+      <h2>Why Do We Need <span class="gradient-text">SkillSwap?</span></h2>
+      <p class="subtitle">Traditional learning online has major challenges for everyday learners.</p>
+      
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon">💰</div>
+          <div class="card-title">Expensive Online Courses</div>
+          <div class="card-text">Good bootcamps and certifications cost hundreds or thousands of dollars.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">👤</div>
+          <div class="card-title">No 1-on-1 Personal Guidance</div>
+          <div class="card-text">Pre-recorded videos don't answer your personal questions or give real feedback.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">❓</div>
+          <div class="card-title">Unused Skills</div>
+          <div class="card-text">Millions of people have great skills (like Design or Coding) but no easy way to trade them.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔒</div>
+          <div class="card-title">Lack of Trust & Safety</div>
+          <div class="card-text">Hard to find reliable partners on social media without a structured agreement.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: Solution -->
+    <div class="slide" data-slide="3">
+      <div class="badge">💡 The Solution</div>
+      <h2>How <span class="gradient-text">SkillSwap</span> Solves It</h2>
+      <p class="subtitle">SkillSwap gives learners a structured, safe, and friendly barter ecosystem.</p>
+      
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🔄</div>
+          <div class="card-title">Fair Reciprocal Barter</div>
+          <div class="card-text">You teach what you know best, and in return, someone teaches you what you want to learn.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📜</div>
+          <div class="card-title">Structured Agreements</div>
+          <div class="card-text">Set exact session counts (e.g. 8 classes), durations, and learning goals together.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">⭐</div>
+          <div class="card-title">Reputation & Reviews</div>
+          <div class="card-text">Verified user badges, star ratings, and community reviews ensure high teaching quality.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: Smart Matching Engine -->
+    <div class="slide" data-slide="4">
+      <div class="badge">🧠 Smart Technology</div>
+      <h2>Intelligent <span class="gradient-text">Matchmaking Engine</span></h2>
+      <p class="subtitle">Our algorithm automatically pairs you with your ideal learning partners.</p>
+      
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">🎯 Mutual Skill Overlap (50%)</div>
+          <div class="card-text">Finds people who teach what you want to learn and want to learn what you teach.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">⏰ Schedule & Timezone (15%)</div>
+          <div class="card-text">Matches users who are free on the same days and compatible time slots.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📊 Experience Compatibility (10%)</div>
+          <div class="card-text">Pairs beginner or intermediate learners with experienced mentors.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">🛡️ Trust & Rating Score (10%)</div>
+          <div class="card-text">Prioritizes verified, highly-rated members with completed exchanges.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: How It Works -->
+    <div class="slide" data-slide="5">
+      <div class="badge">🚀 User Journey</div>
+      <h2>How It Works in <span class="gradient-text">4 Easy Steps</span></h2>
+      <p class="subtitle">A simple, smooth process from finding a partner to completing your barter.</p>
+      
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-icon">1️⃣</div>
+          <div class="card-title">Create Profile</div>
+          <div class="card-text">List what skills you can teach and what skills you want to learn.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">2️⃣</div>
+          <div class="card-title">Send Proposal</div>
+          <div class="card-text">Choose a partner and propose number of sessions and schedule.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">3️⃣</div>
+          <div class="card-title">Learn Together</div>
+          <div class="card-text">Join live Google Meet/Zoom calls and access video recordings.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">4️⃣</div>
+          <div class="card-title">Rate & Review</div>
+          <div class="card-text">Complete the barter and leave honest ratings to build your reputation.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: Key Features -->
+    <div class="slide" data-slide="6">
+      <div class="badge">✨ Core Features</div>
+      <h2>Everything You Need <span class="gradient-text">To Learn</span></h2>
+      <p class="subtitle">Built-in tools to make knowledge exchange effortless and interactive.</p>
+      
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">💬</div>
+          <div class="card-title">Real-Time Chat</div>
+          <div class="card-text">Instant direct messaging with online status, typing indicators, and alerts.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📹</div>
+          <div class="card-title">Video Classroom</div>
+          <div class="card-text">Upload class recordings with auto-progress tracking and resume playback.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📁</div>
+          <div class="card-title">Resource Sharing</div>
+          <div class="card-text">Attach PDF cheatsheets, code files, and study notes directly to classes.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📅</div>
+          <div class="card-title">Session Calendar</div>
+          <div class="card-text">Timezone-aware scheduling with one-click WhatsApp invite generator.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📈</div>
+          <div class="card-title">Progress Tracker</div>
+          <div class="card-text">Visual session progress bars showing completed vs. remaining classes.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔔</div>
+          <div class="card-title">Live Notifications</div>
+          <div class="card-text">Instant push notifications for new proposals, scheduled classes, and messages.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: Safety & Admin Panel -->
+    <div class="slide" data-slide="7">
+      <div class="badge">🛡️ Admin & Safety</div>
+      <h2>Safety, Trust & <span class="gradient-text">Admin Control</span></h2>
+      <p class="subtitle">Complete moderation tools to ensure a friendly and respectful community.</p>
+      
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">👥</div>
+          <div class="card-title">User Moderation</div>
+          <div class="card-text">Admins can review users, issue verified badges, and suspend violating accounts.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏷️</div>
+          <div class="card-title">Skills Taxonomy</div>
+          <div class="card-text">Add, edit, and organize categories and trending skills on the platform.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <div class="card-title">Platform Analytics</div>
+          <div class="card-text">Visual charts tracking user growth, active agreements, and completed sessions.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 8: Tech Stack -->
+    <div class="slide" data-slide="8">
+      <div class="badge">⚡ Tech Stack</div>
+      <h2>Built with <span class="gradient-text">Modern Technologies</span></h2>
+      <p class="subtitle">Fast, secure, scalable, and responsive architecture.</p>
+      
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">💻 Frontend (Client)</div>
+          <div class="card-text" style="margin-top: 8px;">
+            • <strong>React 18 & Vite</strong>: Lightning fast user interface<br/>
+            • <strong>TypeScript</strong>: Safe, reliable code<br/>
+            • <strong>Tailwind CSS</strong>: Beautiful modern responsive styling<br/>
+            • <strong>Redux Toolkit</strong>: Smooth global state management
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚙️ Backend (Server)</div>
+          <div class="card-text" style="margin-top: 8px;">
+            • <strong>Node.js & Express</strong>: High performance REST API<br/>
+            • <strong>MongoDB & Mongoose</strong>: Flexible database<br/>
+            • <strong>Socket.IO</strong>: Real-time live messaging & notifications<br/>
+            • <strong>JWT & Cloudinary</strong>: Secure login & video storage
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 9: Thank You & Developer Info -->
+    <div class="slide" data-slide="9">
+      <div class="badge">🎉 Conclusion</div>
+      <h1>Thank <span class="gradient-text">You!</span></h1>
+      <p class="subtitle">Questions or Feedback? We'd love to hear from you!</p>
+      
+      <div class="author-box">
+        <div class="author-name">
+          <span>👨‍💻 Created By:</span>
+          <span class="gradient-text">Muhammad Ali Raza</span>
+        </div>
+        <p style="font-size: 14px; color: #94a3b8; font-weight: 500;">
+          Full-Stack Web Developer passionate about building high-quality, modern web applications.
+        </p>
+        <div>
+          <div style="font-size: 12px; font-weight: 700; color: #a5b4fc; text-transform: uppercase; margin-bottom: 6px;">
+            🛠️ Programming Skillset:
+          </div>
+          <div class="skills-list">
+            <span class="skill-pill">React.js</span>
+            <span class="skill-pill">TypeScript</span>
+            <span class="skill-pill">Node.js</span>
+            <span class="skill-pill">Express.js</span>
+            <span class="skill-pill">MongoDB</span>
+            <span class="skill-pill">Socket.io</span>
+            <span class="skill-pill">Tailwind CSS</span>
+            <span class="skill-pill">REST APIs</span>
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">Full-Stack Architecture</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Controls -->
+    <div class="deck-footer">
+      <div class="slide-counter" id="counter">Slide 1 of 9</div>
+      <div class="nav-buttons">
+        <button class="btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Previous</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="keyboard-hint">
+    Tip: Use <span class="key">←</span> and <span class="key">→</span> arrow keys on your keyboard to navigate slides
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 9;
+
+    function showSlide(index) {
+      if (index < 1) index = 1;
+      if (index > totalSlides) index = totalSlides;
+      currentSlide = index;
+
+      document.querySelectorAll('.slide').forEach((slide) => {
+        slide.classList.remove('active');
+      });
+
+      const activeSlide = document.querySelector(`.slide[data-slide="${currentSlide}"]`);
+      if (activeSlide) activeSlide.classList.add('active');
+
+      document.getElementById('counter').innerText = `Slide ${currentSlide} of ${totalSlides}`;
+      document.getElementById('prevBtn').disabled = currentSlide === 1;
+      
+      const nextBtn = document.getElementById('nextBtn');
+      if (currentSlide === totalSlides) {
+        nextBtn.innerText = 'Restart ↺';
+      } else {
+        nextBtn.innerText = 'Next →';
+      }
+    }
+
+    function changeSlide(direction) {
+      if (currentSlide === totalSlides && direction === 1) {
+        showSlide(1);
+      } else {
+        showSlide(currentSlide + direction);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        changeSlide(1);
+      } else if (e.key === 'ArrowLeft') {
+        changeSlide(-1);
+      }
+    });
+  </script>
+</body>
+</html>

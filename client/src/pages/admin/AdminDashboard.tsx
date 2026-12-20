@@ -33,7 +33,7 @@ export const AdminDashboard: React.FC = () => {
         <Card className="p-4 space-y-1">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-xs font-bold uppercase">Total Users</span>
-            <Users className="w-4 h-4 text-purple-500" />
+            <Users className="w-4 h-4 text-primary-500" />
           </div>
           <p className="text-2xl font-black text-slate-900 dark:text-slate-100">{stats?.totalUsers || 0}</p>
         </Card>

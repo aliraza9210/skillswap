@@ -118,7 +118,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   };
 
   return (
-    <div className="relative rounded-2xl overflow-hidden bg-black aspect-video shadow-2xl group select-none">
+    <div className="relative rounded-lg overflow-hidden bg-black aspect-video shadow-md group select-none">
       <video
         ref={videoRef}
         src={src}
@@ -137,14 +137,14 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       {!isPlaying && (
         <button
           onClick={togglePlay}
-          className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-primary-600/90 text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform backdrop-blur-sm"
+          className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-primary-600/90 text-white flex items-center justify-center shadow-sm transition-transform"
         >
           <Play className="w-8 h-8 fill-current ml-1" />
         </button>
       )}
 
       {/* Bottom Controls Bar */}
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+      <div className="absolute inset-x-0 bottom-0 bg-primary-700 from-black/90 via-black/50 to-transparent p-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
         {/* Progress seek slider */}
         <input
           type="range"

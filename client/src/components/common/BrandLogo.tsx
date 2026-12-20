@@ -30,11 +30,11 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     <div className={`flex items-center gap-3 select-none group ${className}`}>
       {/* Emblem Icon */}
       <div
-        className={`relative ${cfg.box} rounded-2xl bg-gradient-to-tr from-primary-600 via-indigo-600 to-accent-600 p-[1.5px] shadow-lg shadow-primary-500/25 group-hover:shadow-primary-500/40 transition-all duration-300 group-hover:scale-105 flex items-center justify-center`}
+        className={`relative ${cfg.box} rounded-lg bg-primary-700 p-[1.5px] shadow-sm group-hover: transition-all duration-300 flex items-center justify-center`}
       >
         <div className="w-full h-full rounded-[14px] bg-white dark:bg-slate-950 flex items-center justify-center overflow-hidden relative">
           {/* Subtle Ambient Radial Glow */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-primary-500/20 via-accent-500/10 to-pink-500/20 opacity-80" />
+          <div className="absolute inset-0 bg-primary-700 opacity-80" />
 
           {/* SVG Reciprocal Icon */}
           <svg
@@ -90,7 +90,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         <div className="flex flex-col">
           <div className={`${cfg.text} font-black tracking-tight flex items-center leading-none text-slate-900 dark:text-white`}>
             <span>Skill</span>
-            <span className="bg-gradient-to-r from-primary-600 via-accent-500 to-pink-500 bg-clip-text text-transparent ml-0.5">
+            <span className="bg-primary-700 text-primary-700 ml-0.5">
               Swap
             </span>
           </div>

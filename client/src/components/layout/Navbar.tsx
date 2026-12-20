@@ -2,7 +2,6 @@ import React from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   Compass,
-  Sparkles,
   Layers,
   MessageSquare,
   Bell,
@@ -52,7 +51,7 @@ export const Navbar: React.FC = () => {
 
         {/* Desktop Navigation Links */}
         {isAuthenticated ? (
-          <nav className="hidden md:flex items-center gap-1.5 bg-slate-100/60 dark:bg-slate-850/60 p-1 rounded-2xl border border-slate-200/60 dark:border-slate-800/60 backdrop-blur-md">
+          <nav className="hidden md:flex items-center gap-1.5 bg-slate-100/60 dark:bg-slate-850/60 p-1 rounded-lg border border-slate-200/60 dark:border-slate-800/60">
             <Link
               to="/discover"
               className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-xl transition-all ${
@@ -72,18 +71,18 @@ export const Navbar: React.FC = () => {
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5 text-accent-500" />
+              
               Mutual Matches
             </Link>
             <Link
               to="/agreements"
               className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-xl transition-all ${
                 isActive('/agreements')
-                  ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                  ? 'bg-white dark:bg-slate-900 text-primary-600 dark:text-primary-400 shadow-sm'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <Layers className="w-3.5 h-3.5 text-indigo-500" />
+              <Layers className="w-3.5 h-3.5 text-primary-500" />
               Exchanges
             </Link>
             <Link
@@ -132,9 +131,9 @@ export const Navbar: React.FC = () => {
             title="Toggle theme (Light / Dark)"
           >
             {theme === 'dark' ? (
-              <Sun className="w-5 h-5 text-amber-400 animate-spin-slow" />
+              <Sun className="w-5 h-5 text-amber-400" />
             ) : (
-              <Moon className="w-5 h-5 text-indigo-600" />
+              <Moon className="w-5 h-5 text-primary-600" />
             )}
           </button>
 

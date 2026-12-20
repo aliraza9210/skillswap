@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Mail, Lock, User, AtSign, ArrowRight, Eye, EyeOff, Check, Sparkles } from 'lucide-react';
+import { Mail, Lock, User, AtSign, ArrowRight, Eye, EyeOff, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
@@ -110,7 +110,7 @@ export const Register: React.FC = () => {
           onClick={fillQuickDemo}
           className="px-3 py-1.5 rounded-xl bg-primary-50 dark:bg-primary-950/60 border border-primary-100 dark:border-primary-900/60 text-primary-600 dark:text-primary-400 text-xs font-bold flex items-center gap-1.5 hover:bg-primary-100 transition-colors"
         >
-          <Sparkles className="w-3.5 h-3.5" />
+          
           <span>Quick Fill</span>
         </button>
       </div>

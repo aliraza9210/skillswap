@@ -48,7 +48,7 @@ export const ForgotPassword: React.FC = () => {
       </div>
 
       {submitted ? (
-        <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 text-xs text-emerald-900 dark:text-emerald-200 space-y-3">
+        <div className="p-4 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 text-xs text-emerald-900 dark:text-emerald-200 space-y-3">
           <p className="font-semibold">Check your inbox!</p>
           <p>If an account is associated with that email, we've sent password reset instructions.</p>
           <Link to="/login" className="font-bold text-primary-600 block pt-2 underline">

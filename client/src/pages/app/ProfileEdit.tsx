@@ -239,7 +239,7 @@ export const ProfileEdit: React.FC = () => {
           </div>
         </Card>
 
-        <Button type="submit" variant="primary" size="lg" fullWidth isLoading={isLoading} leftIcon={<Save className="w-4 h-4" />}>
+        <Button type="submit" variant="teal" size="lg" fullWidth isLoading={isLoading} leftIcon={<Save className="w-4 h-4" />}>
           Save All Changes
         </Button>
       </form>

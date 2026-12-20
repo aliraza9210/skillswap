@@ -13,7 +13,7 @@ export const MobileNav: React.FC = () => {
   ];
 
   return (
-    <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-3 py-2 flex items-center justify-around">
+    <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-slate-900/95 border-t border-slate-200 dark:border-slate-800 px-3 py-2 flex items-center justify-around">
       {links.map((link) => (
         <NavLink
           key={link.to}

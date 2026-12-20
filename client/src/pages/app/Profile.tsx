@@ -87,7 +87,7 @@ export const Profile: React.FC = () => {
         </div>
 
         {/* Stats Row */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl text-center">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-slate-50 dark:bg-slate-800/60 rounded-lg text-center">
           <div>
             <span className="text-xs text-slate-400 font-medium">Rating</span>
             <div className="flex justify-center mt-0.5">

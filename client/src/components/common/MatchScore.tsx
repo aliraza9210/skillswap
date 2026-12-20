@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Check, Info, Flame, Handshake } from 'lucide-react';
+import { Check, Info, Flame, Handshake } from 'lucide-react';
 import clsx from 'clsx';
 
 export interface MatchScoreProps {
@@ -30,7 +30,7 @@ export const MatchScore: React.FC<MatchScoreProps> = ({
         {isPerfect ? (
           <span
             className={clsx(
-              'inline-flex items-center gap-1.5 rounded-full border shadow-md bg-gradient-to-r from-emerald-500/15 via-teal-500/15 to-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40 shadow-emerald-500/10 animate-pulse-slow',
+              'inline-flex items-center gap-1.5 rounded-full border shadow-md bg-primary-700 text-emerald-700 dark:text-emerald-300 border-emerald-500/40',
               sizeClasses[size]
             )}
           >
@@ -40,30 +40,30 @@ export const MatchScore: React.FC<MatchScoreProps> = ({
         ) : isHigh ? (
           <span
             className={clsx(
-              'inline-flex items-center gap-1.5 rounded-full border shadow-sm bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border-purple-400/40',
+              'inline-flex items-center gap-1.5 rounded-full border shadow-sm bg-primary-50 dark:bg-primary-950/50 text-primary-700 dark:text-primary-300 border-primary-400/40',
               sizeClasses[size]
             )}
           >
-            <Sparkles className="w-3.5 h-3.5 text-purple-500" />
+            
             <span>{score}% Mutual Match</span>
           </span>
         ) : (
           <span
             className={clsx(
-              'inline-flex items-center gap-1.5 rounded-full border shadow-sm bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border-indigo-400/40',
+              'inline-flex items-center gap-1.5 rounded-full border shadow-sm bg-primary-50 dark:bg-primary-950/50 text-primary-700 dark:text-primary-300 border-primary-400/40',
               sizeClasses[size]
             )}
           >
-            <Handshake className="w-3.5 h-3.5 text-indigo-500" />
+            <Handshake className="w-3.5 h-3.5 text-primary-500" />
             <span>{score}% Compatible</span>
           </span>
         )}
       </div>
 
       {showDetails && reasons.length > 0 && (
-        <div className="p-3.5 bg-slate-50/80 dark:bg-slate-850/80 rounded-2xl space-y-2 text-xs text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800">
+        <div className="p-3.5 bg-slate-50/80 dark:bg-slate-850/80 rounded-lg space-y-2 text-xs text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800">
           <p className="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
+            
             Why you two are an ideal skill exchange match:
           </p>
           <ul className="space-y-1.5 pl-1">

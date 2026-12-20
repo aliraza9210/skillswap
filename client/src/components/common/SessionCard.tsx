@@ -63,15 +63,15 @@ export const SessionCard: React.FC<SessionCardProps> = ({
     },
     screen_recording: {
       name: 'Screen Recording',
-      color: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30',
-      icon: <MonitorPlay className="w-3.5 h-3.5 text-purple-500" />,
+      color: 'bg-primary-500/10 text-primary-600 dark:text-primary-400 border-primary-500/30',
+      icon: <MonitorPlay className="w-3.5 h-3.5 text-primary-500" />,
       btnText: 'Watch Recording',
       btnVariant: 'primary' as const,
     },
     manual: {
       name: 'Direct Video Room',
-      color: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
-      icon: <ExternalLink className="w-3.5 h-3.5 text-indigo-500" />,
+      color: 'bg-primary-500/10 text-primary-600 dark:text-primary-400 border-primary-500/30',
+      icon: <ExternalLink className="w-3.5 h-3.5 text-primary-500" />,
       btnText: 'Join Session',
       btnVariant: 'primary' as const,
     },
@@ -88,7 +88,7 @@ export const SessionCard: React.FC<SessionCardProps> = ({
   }[session.status] || <Badge>{session.status}</Badge>;
 
   return (
-    <Card className="space-y-4 border border-slate-200/80 dark:border-slate-800 transition-all hover:shadow-lg hover:shadow-primary-500/5">
+    <Card className="space-y-4 border border-slate-200/80 dark:border-slate-800 transition-all hover:border-primary-300 hover:">
       {/* Header: Skill & Status */}
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1">
@@ -122,7 +122,7 @@ export const SessionCard: React.FC<SessionCardProps> = ({
       )}
 
       {/* Date, Time, Teacher & Learner */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300 p-3.5 bg-slate-50 dark:bg-slate-850 rounded-2xl border border-slate-100 dark:border-slate-800">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300 p-3.5 bg-slate-50 dark:bg-slate-850 rounded-lg border border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-2">
           <Calendar className="w-4 h-4 text-primary-500 shrink-0" />
           <span className="font-semibold">
@@ -174,7 +174,7 @@ export const SessionCard: React.FC<SessionCardProps> = ({
         <div className="flex items-center gap-2">
           {session.meetingUrl ? (
             <a href={session.meetingUrl} target="_blank" rel="noopener noreferrer">
-              <Button size="sm" variant="primary" leftIcon={provider.icon}>
+              <Button size="sm" variant="teal" leftIcon={provider.icon}>
                 {provider.btnText}
               </Button>
             </a>

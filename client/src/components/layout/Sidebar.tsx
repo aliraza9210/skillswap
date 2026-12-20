@@ -3,7 +3,6 @@ import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard,
   Compass,
-  Sparkles,
   Layers,
   Calendar,
   Video,
@@ -22,7 +21,7 @@ export const Sidebar: React.FC = () => {
   const links = [
     { to: '/dashboard', label: 'Dashboard', icon: <LayoutDashboard className="w-4 h-4" /> },
     { to: '/discover', label: 'Discover', icon: <Compass className="w-4 h-4" /> },
-    { to: '/matches', label: 'Match Engine', icon: <Sparkles className="w-4 h-4" /> },
+    { to: '/matches', label: 'Match Engine', icon: <Compass className="w-4 h-4" /> },
     { to: '/proposals', label: 'Proposals', icon: <Send className="w-4 h-4" /> },
     { to: '/agreements', label: 'Exchange Workspace', icon: <Layers className="w-4 h-4" /> },
     { to: '/sessions', label: 'Live Sessions', icon: <Video className="w-4 h-4" /> },
@@ -62,8 +61,8 @@ export const Sidebar: React.FC = () => {
                 clsx(
                   'flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all',
                   isActive
-                    ? 'bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400'
-                    : 'text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-950/50'
+                    ? 'bg-primary-50 dark:bg-primary-950 text-primary-600 dark:text-primary-400'
+                    : 'text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-950/50'
                 )
               }
             >

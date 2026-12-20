@@ -53,7 +53,7 @@ export const Modal: React.FC<ModalProps> = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-slate-950/60"
           />
 
           {/* Modal box */}
@@ -63,7 +63,7 @@ export const Modal: React.FC<ModalProps> = ({
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
             className={clsx(
-              'relative w-full bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 z-10 overflow-hidden flex flex-col max-h-[90vh]',
+              'relative w-full bg-white dark:bg-slate-900 rounded-lg shadow-md border border-slate-200 dark:border-slate-800 z-10 overflow-hidden flex flex-col max-h-[90vh]',
               sizeMap[size]
             )}
           >

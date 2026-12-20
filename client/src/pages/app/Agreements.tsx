@@ -32,7 +32,7 @@ export const Agreements: React.FC = () => {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
-            <Layers className="w-6 h-6 text-indigo-500" />
+            <Layers className="w-6 h-6 text-primary-500" />
             Exchange Workspaces
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 font-medium">

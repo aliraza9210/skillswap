@@ -35,7 +35,7 @@ export const Avatar: React.FC<AvatarProps> = ({
     <div className="relative inline-block shrink-0" {...props}>
       <div
         className={clsx(
-          'rounded-full overflow-hidden flex items-center justify-center font-medium select-none bg-gradient-to-tr from-primary-600 to-accent-600 text-white shadow-sm ring-2 ring-white dark:ring-slate-900',
+          'rounded-full overflow-hidden flex items-center justify-center font-medium select-none bg-primary-700 text-white shadow-sm ring-2 ring-white dark:ring-slate-900',
           sizeMap[size],
           className
         )}

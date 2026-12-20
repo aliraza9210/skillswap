@@ -7,7 +7,8 @@
     "dev": "nodemon --watch src --ext ts --exec tsx src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "seed": "tsx src/scripts/seed.ts"
+    "seed": "tsx src/scripts/seed.ts",
+    "test": "tsx tests/api.test.ts"
   },
   "keywords": [],
   "author": "",
@@ -22,7 +23,6 @@
     "date-fns": "^4.4.0",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
-    "express-mongo-sanitize": "^2.2.0",
     "express-rate-limit": "^8.6.2",
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
@@ -44,8 +44,11 @@
     "@types/multer": "^2.2.0",
     "@types/node": "^26.2.0",
     "@types/nodemailer": "^8.0.1",
+    "@types/supertest": "^7.2.1",
     "@types/uuid": "^10.0.0",
+    "mongodb-memory-server": "^12.1.0",
     "nodemon": "^3.1.14",
+    "supertest": "^7.3.2",
     "ts-node": "^10.9.2",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2"

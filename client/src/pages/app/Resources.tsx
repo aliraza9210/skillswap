@@ -39,7 +39,7 @@ export const Resources: React.FC = () => {
     <div className="space-y-6 pb-12">
       <div className="space-y-1">
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
-          <FileCheck className="w-6 h-6 text-indigo-500" />
+          <FileCheck className="w-6 h-6 text-primary-500" />
           Shared Files & Study Materials
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 font-medium">

@@ -13,4 +13,8 @@ if (config.CLOUDINARY_CLOUD_NAME && config.CLOUDINARY_API_KEY && config.CLOUDINA
   logger.warn('Cloudinary credentials missing, upload features will not work');
 }
 
+export const isCloudinaryConfigured = Boolean(
+  config.CLOUDINARY_CLOUD_NAME && config.CLOUDINARY_API_KEY && config.CLOUDINARY_API_SECRET
+);
+
 export default cloudinary;

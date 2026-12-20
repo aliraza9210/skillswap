@@ -32,7 +32,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({ sessions, onSelectSe
   const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+    <div className="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-6 space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="font-bold text-slate-900 dark:text-slate-100 text-lg flex items-center gap-2">
           <CalIcon className="w-5 h-5 text-primary-600" />

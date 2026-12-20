@@ -105,7 +105,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-[600px] bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+    <div className="flex flex-col h-[600px] bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
       {/* Top Header */}
       <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-950/20">
         <div className="flex items-center gap-3">
@@ -138,7 +138,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               >
                 <div
                   className={clsx(
-                    'p-3 rounded-2xl text-sm leading-relaxed shadow-sm',
+                    'p-3 rounded-lg text-sm leading-relaxed shadow-sm',
                     isMe
                       ? 'bg-primary-600 text-white rounded-br-none'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-bl-none'

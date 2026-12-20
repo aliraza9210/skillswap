@@ -49,7 +49,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
             exit={{ opacity: 0, scale: 0.95, y: -5 }}
             transition={{ duration: 0.15 }}
             className={clsx(
-              'absolute top-full mt-2 w-56 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-1.5 z-50',
+              'absolute top-full mt-2 w-56 bg-white dark:bg-slate-900 rounded-lg shadow-md border border-slate-200 dark:border-slate-800 p-1.5 z-50',
               align === 'right' ? 'right-0' : 'left-0'
             )}
           >

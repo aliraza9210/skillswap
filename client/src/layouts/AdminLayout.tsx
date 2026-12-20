@@ -42,8 +42,8 @@ export const AdminLayout: React.FC = () => {
 
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex gap-6 flex-1">
         {/* Admin Sidebar */}
-        <aside className="w-64 shrink-0 hidden lg:block p-4 bg-white dark:bg-slate-900 rounded-2xl border border-purple-200/60 dark:border-purple-900/40 shadow-sm space-y-6 h-fit">
-          <div className="flex items-center gap-2 text-purple-600 dark:text-purple-400 font-bold text-sm px-2">
+        <aside className="w-64 shrink-0 hidden lg:block p-4 bg-white dark:bg-slate-900 rounded-lg border border-primary-200/60 dark:border-primary-900/40 shadow-sm space-y-6 h-fit">
+          <div className="flex items-center gap-2 text-primary-600 dark:text-primary-400 font-bold text-sm px-2">
             <Shield className="w-4 h-4" />
             <span>Admin Administration</span>
           </div>
@@ -58,7 +58,7 @@ export const AdminLayout: React.FC = () => {
                   clsx(
                     'flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all',
                     isActive
-                      ? 'bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400 border border-purple-200 dark:border-purple-800'
+                      ? 'bg-primary-50 dark:bg-primary-950 text-primary-600 dark:text-primary-400 border border-primary-200 dark:border-primary-800'
                       : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                   )
                 }

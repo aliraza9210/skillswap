@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRightLeft,
-  Sparkles,
   Search,
   Handshake,
   Video,
@@ -33,7 +32,6 @@ export const Landing: React.FC = () => {
       {/* ── 1. HERO SECTION ────────────────────────────────────────── */}
       <section className="relative pt-12 lg:pt-20 pb-12 overflow-hidden">
         {/* Dynamic Glowing Radial Blurs */}
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-tr from-primary-500/15 via-accent-500/15 to-pink-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -46,7 +44,7 @@ export const Landing: React.FC = () => {
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-50 dark:bg-primary-950/70 border border-primary-100 dark:border-primary-900/60 text-primary-700 dark:text-primary-300 text-xs font-black shadow-sm"
               >
                 <Flame className="w-4 h-4 text-primary-500 fill-primary-500 animate-pulse" />
-                <span>The #1 Peer-to-Peer Skill Barter & Lecture Network</span>
+                <span>Teach a skill. Learn one back.</span>
               </motion.div>
 
               <motion.h1
@@ -55,8 +53,8 @@ export const Landing: React.FC = () => {
                 transition={{ duration: 0.4, delay: 0.1 }}
                 className="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.1]"
               >
-                Share What You Know.{' '}
-                <span className="gradient-text">Learn What You Don't.</span>
+                You teach web development.{' '}
+                <span className="gradient-text">They teach you app development.</span>
               </motion.h1>
 
               <motion.p
@@ -65,7 +63,7 @@ export const Landing: React.FC = () => {
                 transition={{ duration: 0.4, delay: 0.2 }}
                 className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium"
               >
-                SkillSwap connects you directly with mentors and learners. Enter the skills you can teach and what you want to learn — our deterministic match engine finds your perfect barter partner. Conduct classes via Zoom, WhatsApp Video, Google Classroom, or Screen Recordings.
+                That is how SkillSwap works. Add the skill you can teach and the skill you want to learn. SkillSwap looks for someone who wants yours and can teach theirs, then you agree on sessions and teach each other. No fees, no payment, just an exchange.
               </motion.p>
 
               <motion.div
@@ -75,13 +73,13 @@ export const Landing: React.FC = () => {
                 className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2"
               >
                 <Link to="/register" className="w-full sm:w-auto">
-                  <Button size="lg" variant="primary" fullWidth rightIcon={<ChevronRight className="w-4 h-4" />}>
-                    Start Swapping Skills Free
+                  <Button size="lg" variant="teal" fullWidth rightIcon={<ChevronRight className="w-4 h-4" />}>
+                    Create your account
                   </Button>
                 </Link>
                 <Link to="/skills" className="w-full sm:w-auto">
                   <Button size="lg" variant="secondary" fullWidth>
-                    Explore 100+ Skills
+                    Browse skills
                   </Button>
                 </Link>
               </motion.div>
@@ -104,8 +102,8 @@ export const Landing: React.FC = () => {
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-100 dark:border-teal-900/50">
                     <Video className="w-3.5 h-3.5 text-teal-500" /> Google Meet
                   </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-100 dark:border-purple-900/50">
-                    <MonitorPlay className="w-3.5 h-3.5 text-purple-500" /> Screen Recordings
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300 border border-primary-100 dark:border-primary-900/50">
+                    <MonitorPlay className="w-3.5 h-3.5 text-primary-500" /> Screen Recordings
                   </span>
                 </div>
               </div>
@@ -118,21 +116,21 @@ export const Landing: React.FC = () => {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="lg:col-span-5 relative"
             >
-              <div className="relative p-6 sm:p-8 rounded-3xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xl space-y-6">
+              <div className="relative p-6 sm:p-8 rounded-xl bg-white/90 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-md space-y-6">
                 {/* Match Banner */}
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-1">
-                    <Sparkles className="w-3.5 h-3.5 text-accent-500" />
-                    Bilateral Matching Engine
+                    
+                    How a swap looks
                   </span>
                   <span className="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-black flex items-center gap-1">
                     <Flame className="w-3.5 h-3.5 fill-emerald-500" />
-                    100% Perfect Match
+                    Both sides teach
                   </span>
                 </div>
 
                 {/* User A: Ali */}
-                <div className="p-4 rounded-2xl bg-primary-50/70 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-900/60 flex items-center justify-between">
+                <div className="p-4 rounded-lg bg-primary-50/70 dark:bg-primary-950/50 border border-primary-100 dark:border-primary-900/60 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <div className="w-11 h-11 rounded-xl bg-primary-600 text-white font-bold flex items-center justify-center shadow-md">
                       MA
@@ -147,14 +145,14 @@ export const Landing: React.FC = () => {
 
                 {/* Reciprocal Animated Arrow Bar */}
                 <div className="flex items-center justify-center -my-2 relative z-10">
-                  <div className="px-4 py-1.5 rounded-full bg-gradient-to-r from-primary-600 via-accent-600 to-pink-600 text-white text-xs font-black flex items-center gap-2 shadow-lg shadow-primary-500/30 animate-pulse">
+                  <div className="px-4 py-1.5 rounded-full bg-primary-700 text-white text-xs font-black flex items-center gap-2 shadow-sm animate-pulse">
                     <ArrowRightLeft className="w-4 h-4" />
-                    <span>Reciprocal Exchange</span>
+                    <span>Skill for skill</span>
                   </div>
                 </div>
 
                 {/* User B: Ahmed */}
-                <div className="p-4 rounded-2xl bg-accent-500/10 dark:bg-accent-500/20 border border-accent-500/20 flex items-center justify-between">
+                <div className="p-4 rounded-lg bg-accent-500/10 dark:bg-accent-500/20 border border-accent-500/20 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <div className="w-11 h-11 rounded-xl bg-accent-600 text-white font-bold flex items-center justify-center shadow-md">
                       AK
@@ -164,7 +162,7 @@ export const Landing: React.FC = () => {
                       <p className="text-xs text-accent-600 dark:text-accent-400 font-semibold">Teaches: Social Media Marketing</p>
                     </div>
                   </div>
-                  <Badge variant="purple">Teacher B</Badge>
+                  <Badge variant="teal">Teacher B</Badge>
                 </div>
 
                 {/* Exchange Terms & Delivery */}
@@ -191,7 +189,7 @@ export const Landing: React.FC = () => {
       {/* ── 2. HOW IT WORKS (4 STEPS) ─────────────────────────────────── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center space-y-3 max-w-2xl mx-auto">
-          <Badge variant="purple">Simple 4-Step Process</Badge>
+          <Badge variant="teal">Four steps</Badge>
           <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-slate-100">
             How SkillSwap Works
           </h2>
@@ -212,13 +210,13 @@ export const Landing: React.FC = () => {
               step: '02',
               title: 'Get Bilateral Matches',
               desc: 'Our deterministic algorithm pairs you with partners who want your skill and have what you need.',
-              icon: <Sparkles className="w-6 h-6 text-accent-500" />,
+              icon: <Search className="w-6 h-6 text-primary-600" />,
             },
             {
               step: '03',
               title: 'Create Agreement',
               desc: 'Agree on number of sessions, timeline, and preferred delivery channels.',
-              icon: <Handshake className="w-6 h-6 text-indigo-500" />,
+              icon: <Handshake className="w-6 h-6 text-primary-500" />,
             },
             {
               step: '04',
@@ -231,7 +229,7 @@ export const Landing: React.FC = () => {
               <span className="text-4xl font-black text-slate-200/70 dark:text-slate-800/70 absolute top-4 right-4 pointer-events-none select-none">
                 {item.step}
               </span>
-              <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                 {item.icon}
               </div>
               <h3 className="font-bold text-lg text-slate-900 dark:text-slate-100">{item.title}</h3>
@@ -247,7 +245,7 @@ export const Landing: React.FC = () => {
       <section className="bg-white/60 dark:bg-slate-900/60 py-20 border-y border-slate-200/80 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <Badge variant="purple">Modern Platform Features</Badge>
+            <Badge variant="teal">Modern Platform Features</Badge>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-slate-100">
               Everything You Need for Serious Peer Learning
             </h2>
@@ -255,8 +253,8 @@ export const Landing: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <Card className="space-y-4 border border-slate-200/80 dark:border-slate-800">
-              <div className="w-12 h-12 rounded-2xl bg-primary-100 dark:bg-primary-950 text-primary-600 dark:text-primary-400 flex items-center justify-center">
-                <Sparkles className="w-6 h-6" />
+              <div className="w-12 h-12 rounded-lg bg-primary-100 dark:bg-primary-950 text-primary-600 dark:text-primary-400 flex items-center justify-center">
+                
               </div>
               <h3 className="text-lg font-bold">2-Way Deterministic Matcher</h3>
               <p className="text-xs text-slate-500 leading-relaxed font-medium">
@@ -265,7 +263,7 @@ export const Landing: React.FC = () => {
             </Card>
 
             <Card className="space-y-4 border border-slate-200/80 dark:border-slate-800">
-              <div className="w-12 h-12 rounded-2xl bg-accent-500/20 text-accent-500 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-lg bg-accent-500/20 text-accent-500 flex items-center justify-center">
                 <Handshake className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold">Digital Exchange Agreements</h3>
@@ -275,7 +273,7 @@ export const Landing: React.FC = () => {
             </Card>
 
             <Card className="space-y-4 border border-slate-200/80 dark:border-slate-800">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center">
                 <Video className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold">Multi-Channel Delivery</h3>
@@ -289,7 +287,7 @@ export const Landing: React.FC = () => {
 
       {/* ── 4. CTA BANNER ─────────────────────────────────────────── */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="p-8 sm:p-14 rounded-3xl bg-gradient-to-tr from-primary-900 via-primary-800 to-accent-950 text-white text-center space-y-6 shadow-2xl relative overflow-hidden">
+        <div className="p-8 sm:p-14 rounded-xl bg-primary-700 text-white text-center space-y-6 shadow-md relative overflow-hidden">
           <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-accent-500/20 rounded-full blur-2xl" />
           <h2 className="text-3xl sm:text-4xl font-black tracking-tight relative z-10">
             Ready to swap your knowledge?
@@ -299,7 +297,7 @@ export const Landing: React.FC = () => {
           </p>
           <div className="pt-2 relative z-10">
             <Link to="/register">
-              <Button size="lg" className="bg-white text-primary-900 hover:bg-slate-100 shadow-xl font-bold">
+              <Button size="lg" className="bg-white text-primary-900 hover:bg-slate-100 shadow-md font-bold">
                 Create Free Account
               </Button>
             </Link>

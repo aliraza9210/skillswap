@@ -4,7 +4,7 @@ import clsx from 'clsx';
 
 export interface ProgressBarProps {
   value: number; // 0 to 100
-  color?: 'primary' | 'success' | 'warning' | 'purple';
+  color?: 'primary' | 'success' | 'warning' | 'teal';
   size?: 'sm' | 'md' | 'lg';
   showLabel?: boolean;
   className?: string;
@@ -29,7 +29,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
     primary: 'bg-primary-600',
     success: 'bg-emerald-500',
     warning: 'bg-amber-500',
-    purple: 'bg-gradient-to-r from-primary-600 to-accent-600',
+    teal: 'bg-primary-700',
   };
 
   return (

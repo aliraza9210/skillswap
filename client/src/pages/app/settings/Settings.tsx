@@ -41,7 +41,7 @@ export const Settings: React.FC = () => {
         {settingsMenu.map((item, idx) => (
           <Link key={idx} to={item.to} className="block">
             <Card hover className="p-4 flex items-center gap-4">
-              <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                 {item.icon}
               </div>
               <div className="flex-1 min-w-0">

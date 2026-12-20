@@ -36,7 +36,7 @@ export const Pagination: React.FC<PaginationProps> = ({
             className={clsx(
               'w-9 h-9 text-sm font-semibold rounded-xl transition-all',
               isCurrent
-                ? 'bg-primary-600 text-white shadow-sm shadow-primary-500/20'
+                ? 'bg-primary-600 text-white shadow-sm'
                 : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
             )}
           >

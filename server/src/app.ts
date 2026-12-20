@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
-import mongoSanitize from 'express-mongo-sanitize';
+import { sanitizeInput } from './middlewares/sanitize.middleware';
 import compression from 'compression';
 import { config } from './config/environment';
 import { errorHandler } from './middlewares/error.middleware';
@@ -41,7 +41,7 @@ app.use(
 app.use(express.json({ limit: '15mb' }));
 app.use(express.urlencoded({ extended: true, limit: '15mb' }));
 app.use(cookieParser());
-app.use(mongoSanitize());
+app.use(sanitizeInput);
 app.use(compression());
 
 // General API rate limiter

@@ -62,7 +62,7 @@ export const AdminUsers: React.FC = () => {
     <div className="space-y-6 pb-12">
       <div className="space-y-1">
         <h1 className="text-2xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
-          <Users className="w-6 h-6 text-purple-600" />
+          <Users className="w-6 h-6 text-primary-600" />
           User Moderation
         </h1>
         <p className="text-xs text-slate-500 font-medium">Manage member statuses, manual verifications, and suspensions.</p>
@@ -88,7 +88,7 @@ export const AdminUsers: React.FC = () => {
                 <div>
                   <div className="flex items-center gap-2">
                     <h4 className="font-bold text-sm text-slate-900 dark:text-slate-100">{u.profile?.fullName}</h4>
-                    <Badge variant={u.role === 'admin' ? 'purple' : 'default'} size="sm">
+                    <Badge variant={u.role === 'admin' ? 'teal' : 'default'} size="sm">
                       {u.role}
                     </Badge>
                     {u.isSuspended && <Badge variant="error" size="sm">Suspended</Badge>}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Card } from '../../components/ui/Card';
-import { Sparkles, Shield, Heart } from 'lucide-react';
+import { Shield, Heart } from 'lucide-react';
 
 export const About: React.FC = () => {
   return (
@@ -15,7 +15,7 @@ export const About: React.FC = () => {
       <div className="space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
         <Card className="p-8 space-y-3">
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-primary-500" />
+            
             Our Vision
           </h2>
           <p>

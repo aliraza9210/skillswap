@@ -54,7 +54,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
         onDrop={handleDrop}
         onClick={() => !isUploading && fileInputRef.current?.click()}
         className={clsx(
-          'border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center gap-3 text-center cursor-pointer transition-all',
+          'border-2 border-dashed rounded-lg p-6 flex flex-col items-center justify-center gap-3 text-center cursor-pointer transition-all',
           dragOver
             ? 'border-primary-500 bg-primary-50/50 dark:bg-primary-950/20'
             : 'border-slate-300 dark:border-slate-700 hover:border-primary-500 bg-slate-50/50 dark:bg-slate-900/50',

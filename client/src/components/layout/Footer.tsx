@@ -1,11 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Heart } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { BrandLogo } from '../common/BrandLogo';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-white/80 dark:bg-slate-900/60 border-t border-slate-200/80 dark:border-slate-800/80 py-12 transition-colors">
+    <footer className="bg-white dark:bg-slate-900/60 border-t border-slate-200/80 dark:border-slate-800/80 py-12 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-3">
@@ -13,7 +13,7 @@ export const Footer: React.FC = () => {
               <BrandLogo size="sm" showTagline />
             </Link>
             <p className="text-xs text-slate-500 leading-relaxed max-w-sm">
-              Exchange knowledge, teach your craft, and master high-income skills directly with verified peers — 100% tuition-free.
+              Teach what you know, learn what you need. Skill for skill, with no fees.
             </p>
           </div>
 
@@ -52,7 +52,7 @@ export const Footer: React.FC = () => {
           <p>© {new Date().getFullYear()} SkillSwap Inc. Share what you know. Learn what you don't.</p>
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-primary-400 font-bold text-[11px] border border-primary-100 dark:border-primary-900/40">
-              <Sparkles className="w-3 h-3" />
+              
               100% Peer-to-Peer Barter
             </span>
           </div>

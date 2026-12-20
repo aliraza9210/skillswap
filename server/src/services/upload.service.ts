@@ -1,4 +1,4 @@
-import cloudinary from '../config/cloudinary';
+import cloudinary, { isCloudinaryConfigured } from '../config/cloudinary';
 import { ApiError } from '../utils/ApiError';
 import { logger } from '../utils/logger';
 
@@ -10,8 +10,15 @@ type UploadResult = {
   format?: string;
 };
 
+const requireCloudinary = () => {
+  if (!isCloudinaryConfigured) {
+    throw new ApiError(503, 'Uploads are not configured on this server. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET in server/.env to enable uploads.');
+  }
+};
+
 export const uploadService = {
   async uploadImage(buffer: Buffer, folder: string): Promise<UploadResult> {
+    requireCloudinary();
     return new Promise((resolve, reject) => {
       const stream = cloudinary.uploader.upload_stream(
         { folder, resource_type: 'image', transformation: [{ quality: 'auto', fetch_format: 'auto' }] },
@@ -25,6 +32,7 @@ export const uploadService = {
   },
 
   async uploadVideo(buffer: Buffer, folder: string): Promise<UploadResult> {
+    requireCloudinary();
     return new Promise((resolve, reject) => {
       const stream = cloudinary.uploader.upload_stream(
         { folder, resource_type: 'video' },
@@ -44,6 +52,7 @@ export const uploadService = {
   },
 
   async uploadFile(buffer: Buffer, filename: string, folder: string): Promise<UploadResult> {
+    requireCloudinary();
     return new Promise((resolve, reject) => {
       const stream = cloudinary.uploader.upload_stream(
         { folder, resource_type: 'raw', public_id: filename },

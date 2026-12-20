@@ -1,11 +1,11 @@
 # Dependencies
-node_modules/
+**/node_modules/
 /.pnp
 .pnp.js
 
 # Production builds
-/dist
-/build
+**/dist/
+**/build/
 *.tsbuildinfo
 
 # Environment variables & credentials

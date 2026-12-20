@@ -309,7 +309,7 @@ export const AgreementDetail: React.FC = () => {
                   agreement.status === 'active'
                     ? 'success'
                     : agreement.status === 'completed'
-                    ? 'purple'
+                    ? 'teal'
                     : 'warning'
                 }
               >
@@ -324,7 +324,7 @@ export const AgreementDetail: React.FC = () => {
           {/* Action buttons based on agreement state */}
           <div className="flex flex-wrap items-center gap-2">
             {agreement.status === 'pending_acceptance' && !hasAccepted && (
-              <Button size="md" variant="primary" onClick={handleAcceptAgreement}>
+              <Button size="md" variant="teal" onClick={handleAcceptAgreement}>
                 Accept Agreement & Sign
               </Button>
             )}
@@ -337,7 +337,7 @@ export const AgreementDetail: React.FC = () => {
               <>
                 <Button
                   size="sm"
-                  variant="primary"
+                  variant="teal"
                   leftIcon={<Plus className="w-4 h-4" />}
                   onClick={() => setScheduleModalOpen(true)}
                 >
@@ -350,7 +350,7 @@ export const AgreementDetail: React.FC = () => {
             )}
 
             {agreement.status === 'completed' && (
-              <Button size="sm" variant="primary" leftIcon={<Star className="w-4 h-4" />} onClick={() => setReviewModalOpen(true)}>
+              <Button size="sm" variant="teal" leftIcon={<Star className="w-4 h-4" />} onClick={() => setReviewModalOpen(true)}>
                 Leave Review
               </Button>
             )}
@@ -360,7 +360,7 @@ export const AgreementDetail: React.FC = () => {
         {/* Bilateral Exchange Counters */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           {/* User A (You) */}
-          <div className="p-4 bg-primary-50/50 dark:bg-primary-950/30 rounded-2xl border border-primary-100 dark:border-primary-900/50 space-y-3">
+          <div className="p-4 bg-primary-50/50 dark:bg-primary-950/30 rounded-lg border border-primary-100 dark:border-primary-900/50 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <Avatar src={myParticipant?.user?.profile?.avatarUrl} name={myParticipant?.user?.profile?.fullName} size="sm" />
@@ -383,7 +383,7 @@ export const AgreementDetail: React.FC = () => {
           </div>
 
           {/* User B (Partner) */}
-          <div className="p-4 bg-accent-500/10 dark:bg-accent-500/20 rounded-2xl border border-accent-500/20 space-y-3">
+          <div className="p-4 bg-accent-500/10 dark:bg-accent-500/20 rounded-lg border border-accent-500/20 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <Avatar src={partnerParticipant?.user?.profile?.avatarUrl} name={partnerParticipant?.user?.profile?.fullName} size="sm" />
@@ -404,7 +404,7 @@ export const AgreementDetail: React.FC = () => {
               value={Math.round(
                 ((partnerParticipant?.completedSessions || 0) / (partnerParticipant?.totalSessions || 1)) * 100
               )}
-              color="purple"
+              color="teal"
               size="sm"
             />
           </div>
@@ -488,8 +488,8 @@ export const AgreementDetail: React.FC = () => {
                   <Video className="w-4 h-4 text-teal-500" />
                   <span>Google Meet Rooms</span>
                 </div>
-                <div className="flex items-center gap-2 p-2 rounded-xl bg-purple-50/50 dark:bg-purple-950/30">
-                  <MonitorPlay className="w-4 h-4 text-purple-500" />
+                <div className="flex items-center gap-2 p-2 rounded-xl bg-primary-50/50 dark:bg-primary-950/30">
+                  <MonitorPlay className="w-4 h-4 text-primary-500" />
                   <span>Screen Video Recordings & Notes</span>
                 </div>
               </div>
@@ -508,7 +508,7 @@ export const AgreementDetail: React.FC = () => {
             {agreement.status === 'active' && (
               <Button
                 size="sm"
-                variant="primary"
+                variant="teal"
                 leftIcon={<Plus className="w-4 h-4" />}
                 onClick={() => setScheduleModalOpen(true)}
               >
@@ -522,7 +522,7 @@ export const AgreementDetail: React.FC = () => {
               <p className="font-bold text-sm">No live sessions scheduled yet</p>
               <p className="text-xs text-slate-500">Pick a time and conduct via Zoom, WhatsApp Video, Classroom, or Meet.</p>
               {agreement.status === 'active' && (
-                <Button size="sm" variant="primary" onClick={() => setScheduleModalOpen(true)}>
+                <Button size="sm" variant="teal" onClick={() => setScheduleModalOpen(true)}>
                   Schedule First Session
                 </Button>
               )}
@@ -555,7 +555,7 @@ export const AgreementDetail: React.FC = () => {
             </h3>
             <Button
               size="sm"
-              variant="primary"
+              variant="teal"
               leftIcon={<Plus className="w-4 h-4" />}
               onClick={() => setUploadLectureModalOpen(true)}
             >
@@ -574,7 +574,7 @@ export const AgreementDetail: React.FC = () => {
                   lectureService.updateProgress(activeLecture._id, prog).catch(() => {});
                 }}
               />
-              <div className="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+              <div className="p-4 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
                 <h4 className="font-bold text-base text-slate-900 dark:text-slate-100">{activeLecture.title}</h4>
                 {activeLecture.description && (
                   <p className="text-xs text-slate-500 mt-1">{activeLecture.description}</p>
@@ -618,7 +618,7 @@ export const AgreementDetail: React.FC = () => {
             </h3>
             <Button
               size="sm"
-              variant="primary"
+              variant="teal"
               leftIcon={<Plus className="w-4 h-4" />}
               onClick={() => setUploadResourceModalOpen(true)}
             >
@@ -693,7 +693,7 @@ export const AgreementDetail: React.FC = () => {
                 { id: 'whatsapp', label: 'WhatsApp Video', icon: <MessageCircle className="w-3.5 h-3.5 text-emerald-500" /> },
                 { id: 'google_classroom', label: 'Google Classroom', icon: <School className="w-3.5 h-3.5 text-amber-500" /> },
                 { id: 'google_meet', label: 'Google Meet', icon: <Video className="w-3.5 h-3.5 text-teal-500" /> },
-                { id: 'screen_recording', label: 'Screen Recording', icon: <MonitorPlay className="w-3.5 h-3.5 text-purple-500" /> },
+                { id: 'screen_recording', label: 'Screen Recording', icon: <MonitorPlay className="w-3.5 h-3.5 text-primary-500" /> },
               ].map((meth) => (
                 <button
                   type="button"
@@ -731,7 +731,7 @@ export const AgreementDetail: React.FC = () => {
 
           {/* Conditional Provider Fields */}
           {selectedProvider === 'zoom' && (
-            <div className="space-y-3 p-3.5 rounded-2xl bg-blue-50/50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50">
+            <div className="space-y-3 p-3.5 rounded-lg bg-blue-50/50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50">
               <Input
                 label="Zoom Meeting URL"
                 placeholder="https://zoom.us/j/1234567890"
@@ -756,7 +756,7 @@ export const AgreementDetail: React.FC = () => {
           )}
 
           {selectedProvider === 'whatsapp' && (
-            <div className="p-3.5 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50 space-y-2">
+            <div className="p-3.5 rounded-lg bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50 space-y-2">
               <Input
                 label="Partner WhatsApp Phone Number (with Country Code)"
                 placeholder="e.g. +923001234567"
@@ -770,7 +770,7 @@ export const AgreementDetail: React.FC = () => {
           )}
 
           {selectedProvider === 'google_classroom' && (
-            <div className="p-3.5 rounded-2xl bg-amber-50/50 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/50 space-y-3">
+            <div className="p-3.5 rounded-lg bg-amber-50/50 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/50 space-y-3">
               <Input
                 label="Google Classroom Code"
                 placeholder="e.g. abcd123"
@@ -787,7 +787,7 @@ export const AgreementDetail: React.FC = () => {
           )}
 
           {selectedProvider === 'google_meet' && (
-            <div className="p-3.5 rounded-2xl bg-teal-50/50 dark:bg-teal-950/30 border border-teal-100 dark:border-teal-900/50">
+            <div className="p-3.5 rounded-lg bg-teal-50/50 dark:bg-teal-950/30 border border-teal-100 dark:border-teal-900/50">
               <Input
                 label="Google Meet URL"
                 placeholder="https://meet.google.com/abc-defg-hij"
@@ -798,20 +798,20 @@ export const AgreementDetail: React.FC = () => {
           )}
 
           {selectedProvider === 'screen_recording' && (
-            <div className="p-3.5 rounded-2xl bg-purple-50/50 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/50 space-y-2">
+            <div className="p-3.5 rounded-lg bg-primary-50/50 dark:bg-primary-950/30 border border-primary-100 dark:border-primary-900/50 space-y-2">
               <Input
                 label="Screen Recording URL (Loom, YouTube, Cloudinary or Drive)"
                 placeholder="https://loom.com/share/... or https://youtube.com/..."
                 value={sessionRecordingUrl}
                 onChange={(e) => setSessionRecordingUrl(e.target.value)}
               />
-              <p className="text-[11px] text-purple-700 dark:text-purple-300">
+              <p className="text-[11px] text-primary-700 dark:text-primary-300">
                 You can also upload full MP4/WebM video recordings directly in the Lectures tab.
               </p>
             </div>
           )}
 
-          <Button type="submit" variant="primary" size="lg" fullWidth isLoading={isScheduling}>
+          <Button type="submit" variant="teal" size="lg" fullWidth isLoading={isScheduling}>
             Schedule Session & Send Notification
           </Button>
         </form>
@@ -848,7 +848,7 @@ export const AgreementDetail: React.FC = () => {
             onChange={(e) => setLectureDesc(e.target.value)}
           />
 
-          <Button type="submit" variant="primary" size="lg" fullWidth isLoading={isUploadingLecture}>
+          <Button type="submit" variant="teal" size="lg" fullWidth isLoading={isUploadingLecture}>
             Upload to Lecture Library
           </Button>
         </form>
@@ -884,7 +884,7 @@ export const AgreementDetail: React.FC = () => {
             onChange={(e) => setResourceDesc(e.target.value)}
           />
 
-          <Button type="submit" variant="primary" size="lg" fullWidth isLoading={isUploadingResource}>
+          <Button type="submit" variant="teal" size="lg" fullWidth isLoading={isUploadingResource}>
             Share with Exchange
           </Button>
         </form>
@@ -918,7 +918,7 @@ export const AgreementDetail: React.FC = () => {
             required
           />
 
-          <Button type="submit" variant="primary" size="lg" fullWidth isLoading={isSubmittingReview}>
+          <Button type="submit" variant="teal" size="lg" fullWidth isLoading={isSubmittingReview}>
             Submit Review & Rating
           </Button>
         </form>

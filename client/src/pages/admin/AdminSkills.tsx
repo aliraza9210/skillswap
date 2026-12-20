@@ -59,7 +59,7 @@ export const AdminSkills: React.FC = () => {
       <div className="flex items-center justify-between">
         <div className="space-y-1">
           <h1 className="text-2xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
-            <Award className="w-6 h-6 text-purple-600" />
+            <Award className="w-6 h-6 text-primary-600" />
             Skills & Taxonomy
           </h1>
           <p className="text-xs text-slate-500 font-medium">Manage available skill tags and educational categories.</p>

@@ -33,7 +33,7 @@ export const ExchangeCard: React.FC<ExchangeCardProps> = ({ agreement, currentUs
   const statusBadge = {
     active: <Badge variant="success">Active</Badge>,
     pending_acceptance: <Badge variant="warning">Pending Acceptance</Badge>,
-    completed: <Badge variant="purple">Completed</Badge>,
+    completed: <Badge variant="teal">Completed</Badge>,
     cancelled: <Badge variant="error">Cancelled</Badge>,
     disputed: <Badge variant="error">Disputed</Badge>,
   }[agreement.status] || <Badge>{agreement.status}</Badge>;
@@ -96,7 +96,7 @@ export const ExchangeCard: React.FC<ExchangeCardProps> = ({ agreement, currentUs
             <span className="font-semibold text-slate-700 dark:text-slate-300">Overall Progress</span>
             <span className="font-bold text-primary-600 dark:text-primary-400">{overallProgress}%</span>
           </div>
-          <ProgressBar value={overallProgress} color="purple" size="md" />
+          <ProgressBar value={overallProgress} color="teal" size="md" />
 
           <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-500 pt-1">
             <span>

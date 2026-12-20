@@ -17,7 +17,7 @@ export const HowItWorks: React.FC = () => {
       <div className="space-y-8">
         <Card className="p-8 space-y-4">
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-2xl bg-primary-50 dark:bg-primary-950 text-primary-600">
+            <div className="p-3 rounded-lg bg-primary-50 dark:bg-primary-950 text-primary-600">
               <Award className="w-6 h-6" />
             </div>
             <div>
@@ -32,7 +32,7 @@ export const HowItWorks: React.FC = () => {
 
         <Card className="p-8 space-y-4">
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-2xl bg-accent-500/10 text-accent-500">
+            <div className="p-3 rounded-lg bg-accent-500/10 text-accent-500">
               <Search className="w-6 h-6" />
             </div>
             <div>
@@ -47,7 +47,7 @@ export const HowItWorks: React.FC = () => {
 
         <Card className="p-8 space-y-4">
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600">
+            <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-600">
               <Handshake className="w-6 h-6" />
             </div>
             <div>
@@ -62,7 +62,7 @@ export const HowItWorks: React.FC = () => {
 
         <Card className="p-8 space-y-4">
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-2xl bg-sky-50 dark:bg-sky-950 text-sky-600">
+            <div className="p-3 rounded-lg bg-sky-50 dark:bg-sky-950 text-sky-600">
               <Video className="w-6 h-6" />
             </div>
             <div>

@@ -202,7 +202,7 @@ export const Proposals: React.FC = () => {
                       <>
                         <Button
                           size="sm"
-                          variant="primary"
+                          variant="teal"
                           leftIcon={<Check className="w-3.5 h-3.5" />}
                           onClick={() => handleAccept(p)}
                         >
@@ -288,7 +288,7 @@ export const Proposals: React.FC = () => {
             </p>
           </div>
 
-          <Button type="submit" variant="primary" size="lg" fullWidth isLoading={isCreatingAgreement}>
+          <Button type="submit" variant="teal" size="lg" fullWidth isLoading={isCreatingAgreement}>
             Generate Formal Agreement
           </Button>
         </form>

@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Mail, Lock, LogIn, ArrowRight, Eye, EyeOff, Sparkles, CheckCircle, ShieldCheck } from 'lucide-react';
+import { Mail, Lock, LogIn, ArrowRight, Eye, EyeOff, CheckCircle, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
@@ -25,7 +25,7 @@ const demoUsers = [
     password: 'Password123!',
     role: 'Teacher: WordPress ↔ Learns: SMM',
     avatar: 'MA',
-    color: 'from-primary-600 to-indigo-600',
+    color: 'from-primary-600 to-primary-600',
   },
   {
     name: 'Ahmed Khan',
@@ -33,7 +33,7 @@ const demoUsers = [
     password: 'Password123!',
     role: 'Teacher: SMM & Ads ↔ Learns: WordPress',
     avatar: 'AK',
-    color: 'from-accent-600 to-purple-600',
+    color: 'from-accent-600 to-primary-600',
   },
   {
     name: 'Sara Ahmed',
@@ -41,7 +41,7 @@ const demoUsers = [
     password: 'Password123!',
     role: 'Teacher: Figma UI/UX ↔ Learns: Premiere Pro',
     avatar: 'SA',
-    color: 'from-pink-600 to-rose-600',
+    color: 'from-primary-600 to-rose-600',
   },
   {
     name: 'Usman Malik',
@@ -120,10 +120,10 @@ export const Login: React.FC = () => {
       </div>
 
       {/* 1-Click Fast Demo Login Switcher */}
-      <div className="space-y-2.5 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div className="space-y-2.5 p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200">
-            <Sparkles className="w-3.5 h-3.5 text-primary-500" />
+            
             <span>1-Click Fast Demo Logins:</span>
           </div>
           <span className="text-[10px] font-semibold text-slate-400">Click to autofill</span>
@@ -144,7 +144,7 @@ export const Login: React.FC = () => {
                 }`}
               >
                 <div
-                  className={`w-7 h-7 rounded-lg bg-gradient-to-tr ${u.color} text-white font-bold text-[10px] flex items-center justify-center shrink-0 shadow-sm`}
+                  className={`w-7 h-7 rounded-lg bg-primary-700 ${u.color} text-white font-bold text-[10px] flex items-center justify-center shrink-0 shadow-sm`}
                 >
                   {u.avatar}
                 </div>

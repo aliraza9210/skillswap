@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, Flame, Info, ArrowRightLeft, Send, Video, MessageCircle, School, MonitorPlay } from 'lucide-react';
+import { Flame, Info, ArrowRightLeft, Send, Video, MessageCircle, School, MonitorPlay } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Card } from '../../components/ui/Card';
 import { UserCard } from '../../components/common/UserCard';
@@ -94,7 +94,7 @@ export const Matches: React.FC = () => {
     <div className="space-y-6 pb-12">
       <div className="space-y-1">
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
-          <Sparkles className="w-6 h-6 text-accent-500" />
+          
           Deterministic Skill Match Engine
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -203,7 +203,7 @@ export const Matches: React.FC = () => {
                   { id: 'whatsapp', label: 'WhatsApp Video', icon: <MessageCircle className="w-3.5 h-3.5 text-emerald-500" /> },
                   { id: 'google_classroom', label: 'Google Classroom', icon: <School className="w-3.5 h-3.5 text-amber-500" /> },
                   { id: 'google_meet', label: 'Google Meet', icon: <Video className="w-3.5 h-3.5 text-teal-500" /> },
-                  { id: 'screen_recording', label: 'Screen Recordings', icon: <MonitorPlay className="w-3.5 h-3.5 text-purple-500" /> },
+                  { id: 'screen_recording', label: 'Screen Recordings', icon: <MonitorPlay className="w-3.5 h-3.5 text-primary-500" /> },
                 ].map((meth) => (
                   <button
                     type="button"

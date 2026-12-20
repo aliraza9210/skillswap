@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   Layers,
   Video,
-  Sparkles,
   Award,
   ArrowRight,
   Plus,
@@ -65,7 +64,7 @@ export const Dashboard: React.FC = () => {
 
         <div className="flex items-center gap-2">
           <Link to="/discover">
-            <Button size="sm" variant="primary" leftIcon={<Plus className="w-4 h-4" />}>
+            <Button size="sm" variant="teal" leftIcon={<Plus className="w-4 h-4" />}>
               Find New Match
             </Button>
           </Link>
@@ -107,7 +106,7 @@ export const Dashboard: React.FC = () => {
         <Card className="p-4 space-y-1">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-xs font-bold uppercase tracking-wider">Completed Trades</span>
-            <Sparkles className="w-4 h-4 text-amber-500" />
+            
           </div>
           <p className="text-2xl font-black text-slate-900 dark:text-slate-100">
             {user?.stats?.completedExchanges || 0}
@@ -139,7 +138,7 @@ export const Dashboard: React.FC = () => {
               Explore mentors in the Discover tab or check your Match Engine to start your first reciprocal barter!
             </p>
             <Link to="/discover">
-              <Button size="sm" variant="primary">
+              <Button size="sm" variant="teal">
                 Discover Exchange Partners
               </Button>
             </Link>
@@ -186,7 +185,7 @@ export const Dashboard: React.FC = () => {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-amber-500" />
+              
               High Compatibility Matches For You
             </h2>
             <Link

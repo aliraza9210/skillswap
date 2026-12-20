@@ -32,7 +32,7 @@ export const ToastContainer: React.FC = () => {
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
             className={clsx(
-              'pointer-events-auto flex items-start gap-3 p-4 rounded-2xl shadow-xl border text-sm',
+              'pointer-events-auto flex items-start gap-3 p-4 rounded-lg shadow-md border text-sm',
               bgMap[t.type]
             )}
           >

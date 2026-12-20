@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Video, Calendar as CalIcon, MessageCircle, School, MonitorPlay, Sparkles } from 'lucide-react';
+import { Video, Calendar as CalIcon, MessageCircle, School, MonitorPlay } from 'lucide-react';
 import { Card } from '../../components/ui/Card';
 import { Tabs } from '../../components/ui/Tabs';
 import { SessionCard } from '../../components/common/SessionCard';
@@ -88,7 +88,7 @@ export const Sessions: React.FC = () => {
         />
 
         {/* Delivery Provider Filter Pills */}
-        <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-2xl border border-slate-200 dark:border-slate-700/60">
+        <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-lg border border-slate-200 dark:border-slate-700/60">
           {[
             { id: 'all', label: 'All Methods' },
             { id: 'zoom', label: 'Zoom' },

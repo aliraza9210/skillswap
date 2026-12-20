@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Search, Filter, Sparkles, Send, Flame, Video, MessageCircle, School, MonitorPlay } from 'lucide-react';
+import { Search, Filter, Send, Flame, Video, MessageCircle, School, MonitorPlay } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Card } from '../../components/ui/Card';
 import { Input } from '../../components/ui/Input';
@@ -128,7 +128,7 @@ export const Discover: React.FC = () => {
     <div className="space-y-6 pb-12">
       <div className="space-y-1">
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
-          <Sparkles className="w-6 h-6 text-primary-500" />
+          
           Discover Exchange Mentors
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -154,7 +154,7 @@ export const Discover: React.FC = () => {
             onClick={() => setMutualOnly(!mutualOnly)}
             className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
               mutualOnly
-                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/20'
+                ? 'bg-emerald-600 text-white shadow-md'
                 : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
             }`}
           >
@@ -280,7 +280,7 @@ export const Discover: React.FC = () => {
                   { id: 'whatsapp', label: 'WhatsApp Video', icon: <MessageCircle className="w-3.5 h-3.5 text-emerald-500" /> },
                   { id: 'google_classroom', label: 'Google Classroom', icon: <School className="w-3.5 h-3.5 text-amber-500" /> },
                   { id: 'google_meet', label: 'Google Meet', icon: <Video className="w-3.5 h-3.5 text-teal-500" /> },
-                  { id: 'screen_recording', label: 'Screen Recordings', icon: <MonitorPlay className="w-3.5 h-3.5 text-purple-500" /> },
+                  { id: 'screen_recording', label: 'Screen Recordings', icon: <MonitorPlay className="w-3.5 h-3.5 text-primary-500" /> },
                 ].map((meth) => (
                   <button
                     type="button"

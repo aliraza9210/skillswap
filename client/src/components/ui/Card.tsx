@@ -25,7 +25,7 @@ export const Card: React.FC<CardProps> = ({
   return (
     <div
       className={clsx(
-        'bg-white dark:bg-slate-900 rounded-2xl shadow-sm',
+        'bg-white dark:bg-slate-900 rounded-lg shadow-sm',
         border && 'border border-slate-200/80 dark:border-slate-800',
         hover &&
           'hover:shadow-md hover:border-primary-200 dark:hover:border-primary-800/80 transition-all duration-200',

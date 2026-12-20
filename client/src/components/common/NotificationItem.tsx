@@ -40,7 +40,7 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
       case 'lecture_uploaded':
         return <Video className="w-5 h-5 text-sky-500" />;
       case 'resource_uploaded':
-        return <FileCheck className="w-5 h-5 text-indigo-500" />;
+        return <FileCheck className="w-5 h-5 text-primary-500" />;
       case 'review_received':
         return <Star className="w-5 h-5 text-amber-400" />;
       case 'new_message':
@@ -54,7 +54,7 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
     <div
       onClick={() => onRead && !notification.isRead && onRead(notification._id)}
       className={clsx(
-        'flex items-start gap-3.5 p-4 rounded-2xl transition-all cursor-pointer border',
+        'flex items-start gap-3.5 p-4 rounded-lg transition-all cursor-pointer border',
         notification.isRead
           ? 'bg-white dark:bg-slate-900 border-slate-200/60 dark:border-slate-800 text-slate-600 dark:text-slate-400'
           : 'bg-primary-50/50 dark:bg-primary-950/30 border-primary-100 dark:border-primary-900/50 text-slate-900 dark:text-slate-100 shadow-sm'

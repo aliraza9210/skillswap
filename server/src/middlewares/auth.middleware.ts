@@ -15,7 +15,9 @@ export const verifyJWT = asyncHandler(async (req: Request, res: Response, next: 
     const user = await User.findById(decoded.id).select('_id role email');
     if (!user) throw new ApiError(401, 'Invalid token');
     
-    req.user = user as any;
+    // Plain object with a string _id: controllers compare ids with ===,
+    // and a Mongoose ObjectId never equals its string form.
+    req.user = { _id: user._id.toString(), role: user.role, email: user.email } as any;
     next();
   } catch (error) {
     throw new ApiError(401, 'Invalid or expired token');
